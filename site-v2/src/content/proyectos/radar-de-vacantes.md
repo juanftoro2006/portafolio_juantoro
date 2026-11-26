@@ -31,7 +31,7 @@ snippet_codigo: |
               return nombre
       return "sin_marca"
 repo_url: "https://github.com/juanftoro2006/Radar_Vacantes"
-orden: 2
+orden: 4
 ---
 
 ## Decisiones que importan más que el stack

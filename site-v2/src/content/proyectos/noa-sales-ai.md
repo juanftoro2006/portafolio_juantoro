@@ -9,7 +9,7 @@ stack: ["n8n", "Supabase (PostgreSQL)", "OpenAI API", "Claude API", "WhatsApp Bu
 problema: "En una boutique de moda que vende por chat, el vendedor respondía lo mismo decenas de veces al día: precios, tallas, colores. Los clientes listos para comprar quedaban mezclados con los curiosos, y una respuesta tardía significaba una venta perdida."
 solucion: "Un agente orquestador en n8n decide en cada mensaje qué herramienta usar. Consulta el catálogo con fotos y videos en Supabase y conversa con el cliente. En paralelo, un segundo modelo califica la intención de compra con una rúbrica acumulativa de 0 a 100. Cuando el puntaje pasa de 80 y el cliente está en fase de cierre, el sistema le envía al vendedor humano un resumen del caso y silencia al bot mientras el humano atiende."
 resultado_reportado: "8% más de ventas y 35% del tiempo de atención liberado, con unos 200 mensajes diarios."
-orden: 4
+orden: 3
 ---
 
 ## Estado real, sin adornos

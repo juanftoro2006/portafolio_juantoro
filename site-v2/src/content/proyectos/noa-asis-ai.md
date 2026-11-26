@@ -7,7 +7,7 @@ sector: "Producto propio (SaaS)"
 stack: ["n8n", "AssemblyAI", "Claude API", "Supabase (PostgreSQL)", "FastAPI", "Google Drive API", "Telegram Bot API", "Railway", "Render"]
 problema: "De una reunión salen decisiones, responsables y tareas, pero casi nunca queda un acta. A los pocos días nadie recuerda quién quedó en qué. Tomar notas a mano distrae al que las toma, y escuchar de nuevo la grabación completa no lo hace nadie."
 solucion: "El usuario envía el audio por Telegram o lo sube a una carpeta de Google Drive. El sistema valida que el usuario esté autorizado y que tenga saldo de minutos, transcribe con AssemblyAI, genera el resumen con Claude contra un contrato de salida y lo entrega por Telegram. El saldo y el consumo se llevan en Supabase. Es un flujo de 65 nodos en n8n, apoyado en un microservicio propio en FastAPI que calcula la duración del audio."
-orden: 3
+orden: 2
 ---
 
 ## Por qué está en construcción

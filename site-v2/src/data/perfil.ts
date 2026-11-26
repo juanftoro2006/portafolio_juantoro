@@ -5,10 +5,15 @@
 export const perfil = {
   nombre: "Juan Toro",
   nombreCompleto: "Juan Fernando Toro Isaza",
-  titulo: "Desarrollador de Automatización e Integraciones con IA",
+  // Título orientado al cliente de NoA (la puerta de reclutadores irá en su propia página).
+  titulo: "Automatización y mejora de procesos",
+  marca: "NoA",
   ubicacion: "Medellín, Colombia",
-  disponibilidad: "Disponible para trabajo remoto",
-  correo: "juanf.toroi@gmail.com",
+  correo: "noa.neuraloperations@gmail.com",
+  // WhatsApp: canal por defecto de un empresario en Colombia. El texto va prellenado
+  // para que el cliente no tenga que pensar cómo empezar la conversación.
+  whatsapp: "https://wa.me/573164806811?text=" +
+    encodeURIComponent("Hola Juan, vi la página de NoA y quiero contarle sobre un proceso de mi negocio."),
   linkedin: "https://www.linkedin.com/in/juanfernandotoroisaza",
   github: "https://github.com/juanftoro2006",
 };

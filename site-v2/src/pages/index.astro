@@ -7,7 +7,7 @@ import Layout from "../layouts/Layout.astro";
 import Icono from "../components/Icono.astro";
 import { getCollection } from "astro:content";
 import { ruta } from "../lib/rutas";
-import { perfil, stackPrincipal, habilidades, trayectoria } from "../data/perfil";
+import { perfil, habilidades, trayectoria } from "../data/perfil";
 
 const proyectos = (await getCollection("proyectos")).sort((a, b) => a.data.orden - b.data.orden);
 ---
@@ -17,15 +17,14 @@ const proyectos = (await getCollection("proyectos")).sort((a, b) => a.data.orden
 		<!-- ================= HERO ================= -->
 		<section class="contenedor hero" id="inicio">
 			<div>
-				<p class="hero-rol">{perfil.titulo}</p>
-				<h1>Soy <span class="acento">JUAN</span> Toro</h1>
-				<p class="hero-lugar">{perfil.ubicacion} · {perfil.disponibilidad}</p>
+				<!-- El título habla de lo que gana el cliente; quién soy va debajo, como firma. -->
+				<h1>Que su negocio pierda menos tiempo y menos plata en tareas repetitivas.</h1>
+				<p class="hero-firma"><strong>{perfil.nombre}</strong> · {perfil.marca} · Medellín</p>
 
 				<div class="tarjeta-lavanda">
 					<p>
-						Construyo pipelines de datos, agentes conversacionales y backends que conectan APIs REST,
-						modelos de lenguaje y bases de datos para eliminar trabajo manual en procesos administrativos
-						y comerciales.
+						Reviso cómo trabaja su empresa, encuentro el proceso que más tiempo le quita y lo automatizo.
+						Sin reemplazar a su gente: le quitamos lo tedioso para que rinda más.
 					</p>
 					<p>
 						<strong>Mi diferencia:</strong> antes de programar dirigí operaciones durante 25 años. Entiendo
@@ -33,13 +32,9 @@ const proyectos = (await getCollection("proyectos")).sort((a, b) => a.data.orden
 					</p>
 				</div>
 
-				<ul class="chips" aria-label="Stack principal">
-					{stackPrincipal.map((t) => <li class="chip">{t}</li>)}
-				</ul>
-
 				<div class="acciones">
-					<a class="boton boton-principal" href="#proyectos">Ver proyectos <Icono nombre="flecha" /></a>
-					<a class="boton boton-secundario" href={`mailto:${perfil.correo}`}><Icono nombre="correo" /> {perfil.correo}</a>
+					<a class="boton boton-principal" href="#proyectos">Ver casos reales <Icono nombre="flecha" /></a>
+					<a class="boton boton-secundario" href={perfil.whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Escríbame por WhatsApp</a>
 				</div>
 			</div>
 			<div class="hero-foto">
@@ -150,11 +145,11 @@ const proyectos = (await getCollection("proyectos")).sort((a, b) => a.data.orden
 				<h2>Contacto</h2>
 				<div class="divisor"></div>
 				<p class="entrada">
-					Busco un rol de automatización e integraciones, remoto. Si tienes un proceso manual que ya debería
-					correr solo, escríbeme.
+					¿Hay un proceso que le quita horas cada semana? Cuénteme cuál es y lo revisamos juntos.
 				</p>
 				<div class="acciones">
-					<a class="boton boton-principal" href={`mailto:${perfil.correo}`}><Icono nombre="correo" /> {perfil.correo}</a>
+					<a class="boton boton-principal" href={perfil.whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Escríbame por WhatsApp</a>
+					<a class="boton boton-secundario" href={`mailto:${perfil.correo}`}><Icono nombre="correo" /> {perfil.correo}</a>
 					<a class="boton boton-secundario" href={perfil.linkedin} target="_blank" rel="noopener"><Icono nombre="linkedin" /> LinkedIn</a>
 					<a class="boton boton-secundario" href={perfil.github} target="_blank" rel="noopener"><Icono nombre="github" /> GitHub</a>
 				</div>

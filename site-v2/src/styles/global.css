@@ -84,14 +84,17 @@ a { color: inherit; }
 }
 .boton-tema:hover { border-color: var(--acento); color: var(--acento); }
 
+/* Evita una palabra sola en la última línea de los párrafos */
+p { text-wrap: pretty; }
+
 /* ---------- Hero ---------- */
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 3rem; align-items: center; padding: 3.5rem 0 4rem;
+  gap: 3rem; align-items: center; padding-block: 3.5rem 4rem; /* padding-block: no pisa el margen lateral de .contenedor */
 }
-.hero-rol { color: var(--acento); font-weight: 600; letter-spacing: 0.01em; }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.1; margin: 0.25rem 0 0.75rem; }
-.hero-lugar { color: var(--texto-suave); font-size: 0.95rem; }
+.hero-firma { color: var(--texto-suave); font-size: 1rem; }
+.hero-firma strong { color: var(--texto); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; margin: 0 0 0.75rem; text-wrap: balance; }
 .tarjeta-lavanda {
   background: var(--lavanda); color: var(--lavanda-tinta);
   border-radius: 12px; padding: 1.5rem 1.75rem; margin: 1.5rem 0;
@@ -211,7 +214,7 @@ a { color: inherit; }
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width: 820px) {
   .hero, .dos-columnas { grid-template-columns: 1fr; gap: 2rem; }
-  .hero { padding: 2rem 0 3rem; }
+  .hero { padding-block: 2rem 3rem; }
   .hero-foto { order: -1; }
   .retrato { max-width: 220px; }
   .rejilla { grid-template-columns: 1fr; }
