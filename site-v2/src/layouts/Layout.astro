@@ -29,19 +29,23 @@ const inicio = ruta("");
 		<meta property="og:description" content={descripcion} />
 		<meta property="og:type" content="website" />
 		<title>{titulo}</title>
+		<link rel="icon" type="image/svg+xml" href={ruta("favicon.svg")} />
+		<!-- Las dos fuentes que se ven primero se piden de una vez, sin esperar al CSS -->
+		<link rel="preload" href={ruta("fonts/schibsted-grotesk-latin-400-normal.woff2")} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={ruta("fonts/schibsted-grotesk-latin-800-normal.woff2")} as="font" type="font/woff2" crossorigin />
 		<!-- Se aplica el tema ANTES de pintar la página, para que no parpadee al cargar. -->
 		<script is:inline>
 			try {
-				if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.tema = "claro";
+				if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro";
 			} catch (e) {
-				/* sin almacenamiento disponible: se queda el tema por defecto */
+				/* sin almacenamiento disponible: se queda el tema por defecto (claro) */
 			}
 		</script>
 	</head>
 	<body>
 		<header class="cabecera">
 			<div class="contenedor">
-				<a class="marca" href={inicio}>Portfolio-<span class="acento">JUAN Toro</span></a>
+				<a class="marca" href={inicio}>Juan Toro <span class="acento">· NoA</span></a>
 				<nav aria-label="Principal">
 					<ul class="menu">
 						<li><a href={`${inicio}#proyectos`}>Proyectos</a></li>
@@ -49,8 +53,9 @@ const inicio = ruta("");
 						<li><a href={`${inicio}#contacto`}>Contacto</a></li>
 					</ul>
 				</nav>
-				<button class="boton-tema" id="boton-tema" type="button" aria-label="Cambiar entre tema oscuro y claro">
-					Tema claro
+				<button class="boton-tema" id="boton-tema" type="button">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path id="icono-tema" d=""></path></svg>
+					<span class="solo-lector" id="texto-tema">Tema oscuro</span>
 				</button>
 			</div>
 		</header>
@@ -58,7 +63,7 @@ const inicio = ruta("");
 		<slot />
 
 		<footer class="pie">
-			<strong>{perfil.nombre.toUpperCase()}</strong>
+			<span><strong>{perfil.nombre.toUpperCase()}</strong> · {perfil.marca}</span>
 			<span>{perfil.titulo} · {perfil.ubicacion}</span>
 		</footer>
 
@@ -66,17 +71,24 @@ const inicio = ruta("");
 			// Único JavaScript del sitio: alternar el tema y recordarlo.
 			(function () {
 				var boton = document.getElementById("boton-tema");
+				var texto = document.getElementById("texto-tema");
+				var icono = document.getElementById("icono-tema");
 				var raiz = document.documentElement;
+				// Luna = pasar a oscuro; sol = pasar a claro. El ícono anuncia a dónde vas.
+				var SOL = "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-.5a1 1 0 0 1 1-1ZM3 11h1.5a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16.5 0H21a1 1 0 1 1 0 2h-1.5a1 1 0 1 1 0-2ZM5.6 4.2l1.1 1.1a1 1 0 0 1-1.4 1.4L4.2 5.6a1 1 0 0 1 1.4-1.4Zm13.1 13.1 1.1 1.1a1 1 0 0 1-1.4 1.4l-1.1-1.1a1 1 0 0 1 1.4-1.4ZM18.4 4.2a1 1 0 0 1 1.4 1.4l-1.1 1.1a1 1 0 1 1-1.4-1.4l1.1-1.1ZM5.3 17.3a1 1 0 0 1 1.4 1.4l-1.1 1.1a1 1 0 0 1-1.4-1.4l1.1-1.1Z";
+				var LUNA = "M14.5 2.5a1 1 0 0 1 .9 1.4A7.5 7.5 0 0 0 20.1 14a1 1 0 0 1 1.3 1.3A9.5 9.5 0 1 1 13.6 2.8a1 1 0 0 1 .9-.3Z";
 				function pintar() {
-					boton.textContent = raiz.dataset.tema === "claro" ? "Tema oscuro" : "Tema claro";
+					var oscuro = raiz.dataset.tema === "oscuro";
+					texto.textContent = oscuro ? "Tema claro" : "Tema oscuro";
+					icono.setAttribute("d", oscuro ? SOL : LUNA);
 				}
 				pintar();
 				boton.addEventListener("click", function () {
-					var claro = raiz.dataset.tema === "claro";
-					if (claro) delete raiz.dataset.tema;
-					else raiz.dataset.tema = "claro";
+					var oscuro = raiz.dataset.tema === "oscuro";
+					if (oscuro) delete raiz.dataset.tema;
+					else raiz.dataset.tema = "oscuro";
 					try {
-						localStorage.setItem("tema", claro ? "oscuro" : "claro");
+						localStorage.setItem("tema", oscuro ? "claro" : "oscuro");
 					} catch (e) {
 						/* si no se puede guardar, el tema igual cambia en esta visita */
 					}

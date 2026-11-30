@@ -1,0 +1,29 @@
+---
+// Símbolo de NoA: medio cerebro que se vuelve circuito, dentro de un marco con dos esquinas cortadas.
+// Redibujado en vectores a partir del logo de Juan, para que se vea nítido a
+// cualquier tamaño y tome el color del tema (currentColor) en claro y oscuro.
+// Por qué no usar la imagen del banner: es un JPG con fondo cargado; recortarlo
+// deja bordes sucios y no cambia de color con el tema.
+interface Props {
+	tamano?: number;
+	clase?: string;
+}
+const { tamano = 64, clase = "" } = Astro.props;
+---
+
+<svg class={`logo-noa ${clase}`} width={tamano} height={tamano} viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+	<path d="M36,10 H76 Q90,10 90,24 V62 Q90,65 88,67 L68,88 Q66,90 63,90 H24 Q10,90 10,76 V37 Q10,34 12,32 L32,12 Q34,10 36,10 Z" stroke-width="7" />
+	<g stroke-width="6.2">
+		<path d="M50,30 C50,22 40,21 39.5,29.5 C32,27.5 25.5,33 26.5,41 C27,48 34,51.5 41,50.5 H50" />
+		<path d="M50,30 V72 Q50,82 42,88" />
+		<path d="M30,66 H50" />
+		<path d="M50,51 L67,30" />
+		<path d="M72,47 Q63,52 63,61 V73" />
+	</g>
+	<!-- Las terminales: en la portada se encienden en secuencia, como una señal que recorre el circuito -->
+	<g fill="currentColor" stroke="none" class="logo-nodos">
+		<circle cx="30" cy="66" r="6" />
+		<circle cx="68" cy="28" r="6.5" />
+		<circle cx="73" cy="46" r="6.5" />
+	</g>
+</svg>

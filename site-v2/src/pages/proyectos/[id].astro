@@ -23,7 +23,7 @@ const { Content } = await render(proyecto);
 
 <Layout titulo={`${d.titulo} — ${perfil.nombre}`} descripcion={d.resumen}>
 	<main class="detalle">
-		<a class="volver" href={`${ruta("")}#proyectos`}>← Todos los proyectos</a>
+		<a class="volver" href={`${ruta("")}#proyectos`}><span class="flecha-atras"><Icono nombre="flecha" /></span> Todos los proyectos</a>
 
 		<h1>{d.titulo}</h1>
 		<div class="detalle-meta">

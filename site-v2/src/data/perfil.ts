@@ -38,10 +38,10 @@ export const habilidades = [
 
 // Trayectoria previa: de aquí salen los "25 años operando negocios".
 export const trayectoria = [
-  { periodo: "2025 – hoy", rol: "Fundador y desarrollador de automatización", sector: "NoA, automatización de procesos" },
+  { periodo: "2025 – hoy", rol: "Desarrollador de automatización", sector: "NoA, automatización de procesos" },
   { periodo: "2018 – 2025", rol: "Director de proyectos", sector: "Construcción en madera a la medida" },
-  { periodo: "2014 – 2018", rol: "Fundador y coordinador general", sector: "Alimentos" },
+  { periodo: "2014 – 2018", rol: "Coordinador general", sector: "Alimentos" },
   { periodo: "2006 – 2012", rol: "Asesor en seguros y riesgos", sector: "Servicios" },
   { periodo: "2002 – 2006", rol: "Gerente de exportaciones", sector: "Comercio internacional" },
-  { periodo: "1997 – 2002", rol: "Socio fundador y coordinador general", sector: "Industrial" },
+  { periodo: "1997 – 2002", rol: "Socio y coordinador general", sector: "Industrial" },
 ];

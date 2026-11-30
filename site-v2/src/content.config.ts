@@ -66,6 +66,12 @@ const proyectos = defineCollection({
     video_url: z.url().optional(),
     repo_url: z.url().optional(),
 
+    // Solo para proyectos en construcción: fecha del último avance real
+    // (ej: "28 de noviembre de 2026"). Se muestra en la cola de la portada.
+    // Por qué: un proyecto que lleva meses "construyéndose" sin fecha parece
+    // abandonado; con la fecha, el visitante ve que está vivo (o que no).
+    ultimo_avance: z.string().optional(),
+
     // Orden de aparición manual (menor = primero).
     orden: z.number().default(99),
   }),
