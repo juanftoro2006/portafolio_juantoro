@@ -7,7 +7,6 @@
 // entra solo a la cola; cuando pasa a "listo", sube solo a los casos.
 import Layout from "../layouts/Layout.astro";
 import Icono from "../components/Icono.astro";
-import LogoNoA from "../components/LogoNoA.astro";
 import { getCollection } from "astro:content";
 import { ruta } from "../lib/rutas";
 import { perfil, habilidades, trayectoria } from "../data/perfil";
@@ -36,15 +35,11 @@ const viaje = {
 		<!-- ================= HERO ================= -->
 		<section class="contenedor hero" id="inicio">
 			<div class="hero-titulo">
-			<!-- Firma de marca: el símbolo de NoA con su nombre completo -->
-			<div class="sello-noa">
-				<LogoNoA tamano={72} clase="sello-simbolo" />
-				<div class="sello-texto">
-					<span class="sello-nombre">NoA</span>
-					<span class="sello-desc">Neural Operations<br />Assistant</span>
-				</div>
-			</div>
-			<h1>Cuando un negocio pierde menos tiempo y dinero en tareas repetitivas y tediosas</h1>
+			<!-- Portada: manda el nombre; NoA queda en segundo plano -->
+			<h1>{perfil.nombre}</h1>
+			<div class="hero-raya" aria-hidden="true"></div>
+			<p class="hero-frase">Automatización de procesos con experiencia en operaciones.</p>
+			<p class="hero-marca"><strong>{perfil.marca}</strong> · Neural Operations Assistant · Medellín</p>
 			</div>
 			<div class="hero-lado">
 				<p>
@@ -55,7 +50,6 @@ const viaje = {
 					<strong>Mi diferencia:</strong> antes de programar dirigí operaciones durante 25 años. Entiendo
 					el proceso de negocio antes de automatizarlo.
 				</p>
-				<p class="hero-firma"><strong>{perfil.nombre}</strong> · {perfil.marca} · Medellín</p>
 				<div class="acciones">
 					<a class="boton boton-principal" href={perfil.whatsapp} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Escríbame por WhatsApp</a>
 					<a class="boton boton-secundario" href="#proyectos">Ver casos reales <span class="flecha-mover"><Icono nombre="flecha" /></span></a>

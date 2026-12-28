@@ -144,38 +144,25 @@ p { text-wrap: pretty; }
 /* ---------- Hero ---------- */
 .hero {
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 3.5rem; align-items: end; padding-block: 3rem 2.75rem;
+  gap: 3.5rem; align-items: center; padding-block: 3rem 2.75rem;
 }
 .hero h1 {
-  font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em;
-  margin: 0; text-wrap: balance;
+  font-size: clamp(4rem, 10vw, 8.25rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em;
+  margin: 0;
 }
 .hero-lado p { font-size: 1.08rem; color: var(--tinta-2); margin: 0; }
 .hero-lado p + p { margin-top: 0.8rem; }
 .hero-lado strong { color: var(--tinta); }
-.hero-lado .hero-firma { margin-top: 1rem; font-size: 0.92rem; color: var(--suave); }
-.hero-firma strong { color: var(--tinta); }
 
-/* ---------- Sello de marca NoA (arriba del titular) ---------- */
-.hero-titulo { display: flex; flex-direction: column; gap: 2.25rem; }
-.sello-noa { display: flex; align-items: center; gap: 1.1rem; color: var(--cobalto); }
-.sello-simbolo { flex-shrink: 0; }
-.sello-texto { display: flex; align-items: center; gap: 1rem; }
-.sello-nombre { font-size: 3rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--tinta); }
-.sello-desc {
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.35;
-  color: var(--suave); padding-left: 1rem; border-left: 1px solid var(--linea);
+/* ---------- Columna del nombre ---------- */
+.hero-titulo { display: flex; flex-direction: column; gap: 1.5rem; }
+.hero-raya { width: 6rem; height: 6px; background: var(--cobalto); }
+.hero-frase {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em;
+  margin: 0; text-wrap: balance;
 }
-/* La señal: las terminales se encienden una tras otra y vuelven a su tono */
-.sello-simbolo .logo-nodos circle { animation: senal 4.8s var(--curva) infinite; }
-.sello-simbolo .logo-nodos circle:nth-child(2) { animation-delay: 0.3s; }
-.sello-simbolo .logo-nodos circle:nth-child(3) { animation-delay: 0.6s; }
-.sello-simbolo .logo-nodos circle:nth-child(4) { animation-delay: 0.9s; }
-.sello-simbolo .logo-nodos circle:nth-child(5) { animation-delay: 1.2s; }
-.sello-simbolo .logo-nodos circle:nth-child(6) { animation-delay: 1.5s; }
-.sello-simbolo .logo-nodos circle:nth-child(7) { animation-delay: 1.8s; }
-.sello-simbolo .logo-nodos circle:nth-child(8) { animation-delay: 2.1s; }
-@keyframes senal { 0%, 30%, 100% { opacity: 1; } 12% { opacity: 0.3; } }
+.hero-marca { margin: 0; font-size: 1.05rem; color: var(--suave); }
+.hero-marca strong { color: var(--tinta); }
 
 /* ---------- Lienzo: el viaje de la factura ---------- */
 .lienzo {
@@ -361,12 +348,8 @@ p { text-wrap: pretty; }
   .cabecera nav { order: 3; flex-basis: 100%; margin: 0; }
   .menu { gap: 1.25rem; }
   .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 0.75rem 1.5rem; }
-  .hero h1 { font-size: 2.2rem; }
-  .sello-noa { gap: 0.8rem; margin-top: 0.75rem; }
-  .hero-titulo { gap: 1.5rem; }
-  .sello-simbolo { width: 52px; height: 52px; }
-  .sello-nombre { font-size: 2.2rem; }
-  .sello-desc { font-size: 0.68rem; padding-left: 0.8rem; }
+  .hero h1 { font-size: clamp(3rem, 16vw, 4rem); }
+  .hero-titulo { gap: 1.1rem; padding-top: 0.75rem; }
   .hero-lado p { font-size: 1rem; }
   .hero .acciones { margin-top: 1.25rem; gap: 0.5rem; }
   .cabecera .contenedor { padding-bottom: 0.5rem; }
@@ -394,5 +377,5 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .boton, .bloque-caso, .flecha-mover { transition: none; }
   .flujo .ficha { display: none; }
-  .insignia-construccion::before, .sello-simbolo .logo-nodos circle { animation: none; }
+  .insignia-construccion::before { animation: none; }
 }
