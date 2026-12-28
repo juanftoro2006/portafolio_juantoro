@@ -5,22 +5,34 @@
 import "../styles/global.css";
 import { ruta } from "../lib/rutas";
 import { perfil } from "../data/perfil";
+import { traductor, prefijo, type Idioma } from "../lib/idioma";
 
 interface Props {
 	titulo: string;
 	descripcion?: string;
+	idioma: Idioma;
+	// Ruta de la página sin idioma, para que el botón lleve a la MISMA página.
+	camino?: string;
 }
 
+const t = traductor(Astro.props.idioma);
+
 const {
+	idioma,
+	camino = "",
 	titulo,
-	descripcion = `${perfil.nombre} · ${perfil.marca}: ${perfil.titulo} en Medellín. Reviso el proceso que más tiempo le quita a su empresa y lo automatizo, con resultados medibles.`,
+	descripcion = t(
+		`${perfil.nombre} · ${perfil.marca}: ${perfil.titulo} en Medellín. Reviso el proceso que más tiempo le quita a su empresa y lo automatizo, con resultados medibles.`,
+		`${perfil.nombre} · ${perfil.marca}: process automation in Medellín. I find the process that takes the most time from your company and automate it.`,
+	),
 } = Astro.props;
 
-const inicio = ruta("");
+const inicio = ruta(prefijo(idioma));
+const otro: Idioma = idioma === "es" ? "en" : "es";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={idioma}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,16 +58,19 @@ const inicio = ruta("");
 		<header class="cabecera">
 			<div class="contenedor">
 				<a class="marca" href={inicio}>Juan Toro <span class="acento">· NoA</span></a>
-				<nav aria-label="Principal">
+				<nav aria-label={t("Principal", "Main")}>
 					<ul class="menu">
-						<li><a href={`${inicio}#proyectos`}>Proyectos</a></li>
-						<li><a href={`${inicio}#sobre-mi`}>Sobre mí</a></li>
-						<li><a href={`${inicio}#contacto`}>Contacto</a></li>
+						<li><a href={`${inicio}#proyectos`}>{t("Proyectos", "Projects")}</a></li>
+						<li><a href={`${inicio}#sobre-mi`}>{t("Sobre mí", "About me")}</a></li>
+						<li><a href={`${inicio}#contacto`}>{t("Contacto", "Contact")}</a></li>
 					</ul>
 				</nav>
+				<a class="boton-idioma" href={ruta(prefijo(otro) + camino)} hreflang={otro} lang={otro} aria-label={t("View in English", "Ver en español")}>
+					<span class:list={{ activo: idioma === "es" }}>ES</span> | <span class:list={{ activo: idioma === "en" }}>EN</span>
+				</a>
 				<button class="boton-tema" id="boton-tema" type="button">
 					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path id="icono-tema" d=""></path></svg>
-					<span class="solo-lector" id="texto-tema">Tema oscuro</span>
+					<span class="solo-lector" id="texto-tema">{t("Tema oscuro", "Dark theme")}</span>
 				</button>
 			</div>
 		</header>
@@ -64,7 +79,7 @@ const inicio = ruta("");
 
 		<footer class="pie">
 			<span><strong>{perfil.nombre.toUpperCase()}</strong> · {perfil.marca}</span>
-			<span>{perfil.titulo} · {perfil.ubicacion}</span>
+			<span>{t(perfil.titulo, "Process automation and improvement")} · {perfil.ubicacion}</span>
 		</footer>
 
 		<script is:inline>
@@ -79,7 +94,8 @@ const inicio = ruta("");
 				var LUNA = "M14.5 2.5a1 1 0 0 1 .9 1.4A7.5 7.5 0 0 0 20.1 14a1 1 0 0 1 1.3 1.3A9.5 9.5 0 1 1 13.6 2.8a1 1 0 0 1 .9-.3Z";
 				function pintar() {
 					var oscuro = raiz.dataset.tema === "oscuro";
-					texto.textContent = oscuro ? "Tema claro" : "Tema oscuro";
+					var en = raiz.lang === "en";
+					texto.textContent = oscuro ? (en ? "Light theme" : "Tema claro") : en ? "Dark theme" : "Tema oscuro";
 					icono.setAttribute("d", oscuro ? SOL : LUNA);
 				}
 				pintar();

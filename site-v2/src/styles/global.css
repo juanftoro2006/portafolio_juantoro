@@ -107,6 +107,15 @@ p { text-wrap: pretty; }
 .boton-tema svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Botón de idioma ---------- */
+.boton-idioma {
+  display: inline-flex; align-items: center; gap: 0.35rem; height: 2.6rem; padding-inline: 0.9rem; flex-shrink: 0;
+  background: var(--lienzo); color: var(--suave); border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+  text-decoration: none; box-shadow: inset 0 0 0 1px var(--linea);
+}
+.boton-idioma:hover { box-shadow: inset 0 0 0 1px var(--cobalto); }
+.boton-idioma .activo { color: var(--cobalto); }
+
 /* ---------- Botones ---------- */
 .acciones { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.75rem; }
 .boton {
@@ -344,7 +353,7 @@ p { text-wrap: pretty; }
 @media (max-width: 820px) {
   .contenedor { padding: 0 1rem; }
   .cabecera .contenedor { gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; flex-wrap: wrap; row-gap: 0.5rem; }
-  .boton-tema { margin-left: auto; }
+  .boton-idioma { margin-left: auto; }
   .cabecera nav { order: 3; flex-basis: 100%; margin: 0; }
   .menu { gap: 1.25rem; }
   .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 0.75rem 1.5rem; }
@@ -378,4 +387,11 @@ p { text-wrap: pretty; }
   .boton, .bloque-caso, .flecha-mover { transition: none; }
   .flujo .ficha { display: none; }
   .insignia-construccion::before { animation: none; }
+}
+
+/* Celulares muy angostos: se aprieta la cabecera para que el tema no salte de línea. */
+@media (max-width: 360px) {
+  .cabecera .contenedor { column-gap: 0.5rem; }
+  .boton-idioma { padding-inline: 0.6rem; }
+  .marca { font-size: 1.05rem; }
 }

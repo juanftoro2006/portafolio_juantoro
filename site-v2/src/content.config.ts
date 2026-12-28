@@ -10,9 +10,10 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const proyectos = defineCollection({
+// Mismo contrato para los dos idiomas; solo cambia la carpeta.
+const coleccion = (carpeta: string) => defineCollection({
   // glob() lee todos los .md de esta carpeta y los trata como entradas de la collection.
-  loader: glob({ pattern: "**/*.md", base: "./src/content/proyectos" }),
+  loader: glob({ pattern: "**/*.md", base: `./src/content/${carpeta}` }),
   schema: z.object({
     // Título visible del proyecto (ej: "NoA-CAPTURE")
     titulo: z.string(),
@@ -77,4 +78,4 @@ const proyectos = defineCollection({
   }),
 });
 
-export const collections = { proyectos };
+export const collections = { proyectos: coleccion("proyectos"), projects: coleccion("projects") };

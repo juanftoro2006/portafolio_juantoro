@@ -1,0 +1,107 @@
+---
+// Página individual de cada proyecto. Se genera UNA por cada .md de la collection.
+// Orden fijo: Problema → Solución → Resultado (solo si existe) → decisiones → snippet.
+import Layout from "../layouts/Layout.astro";
+import Icono from "../components/Icono.astro";
+import { Code } from "astro:components";
+import { render, type CollectionEntry } from "astro:content";
+import { ruta } from "../lib/rutas";
+import { perfil } from "../data/perfil";
+import { traductor, prefijo, type Idioma } from "../lib/idioma";
+
+interface Props {
+	proyecto: CollectionEntry<"proyectos"> | CollectionEntry<"projects">;
+	idioma: Idioma;
+}
+
+const { proyecto, idioma } = Astro.props;
+const t = traductor(idioma);
+const d = proyecto.data;
+const { Content } = await render(proyecto);
+---
+
+<Layout idioma={idioma} camino={`proyectos/${proyecto.id}/`} titulo={`${d.titulo} — ${perfil.nombre}`} descripcion={d.resumen}>
+	<main class="detalle">
+		<a class="volver" href={`${ruta(prefijo(idioma))}#proyectos`}><span class="flecha-atras"><Icono nombre="flecha" /></span> {t("Todos los proyectos", "All projects")}</a>
+
+		<h1>{d.titulo}</h1>
+		<div class="detalle-meta">
+			<span class={`insignia insignia-${d.estado}`}>{d.estado_etiqueta}</span>
+			<span>{d.sector}</span>
+			{d.cliente_anonimizado && <span>· {t("Cliente", "Client")}: {d.cliente_anonimizado}</span>}
+		</div>
+		<ul class="chips" aria-label={t("Tecnologías", "Technologies")}>
+			{d.stack.map((t) => <li class="chip">{t}</li>)}
+		</ul>
+
+		<section class="bloque">
+			<h2>{t("Problema", "Problem")}</h2>
+			<p>{d.problema}</p>
+		</section>
+
+		<section class="bloque">
+			<h2>{t("Solución", "Solution")}</h2>
+			<p>{d.solucion}</p>
+		</section>
+
+		{
+			d.resultado && (
+				<section class="bloque">
+					<h2>
+						{t("Resultado", "Result")} <small>{t("medido", "measured")}</small>
+					</h2>
+					<div class="resultado">
+						<p>{d.resultado}</p>
+						{d.resultado_corte && <p class="nota">{t("Cifras con corte al", "Figures as of")} {d.resultado_corte}.</p>}
+					</div>
+				</section>
+			)
+		}
+
+		{
+			d.resultado_reportado && (
+				<section class="bloque">
+					<h2>
+						{t("Resultado", "Result")} <small>{t("reportado por el cliente", "reported by the client")}</small>
+					</h2>
+					<div class="resultado reportado">
+						<p>{d.resultado_reportado}</p>
+						<p class="nota">{t("Son cifras que dio el cliente durante la prueba. No son una medición mía.", "These figures were given by the client during the trial. I did not measure them.")}</p>
+					</div>
+				</section>
+			)
+		}
+
+		<article class="prosa">
+			<Content />
+		</article>
+
+		{
+			d.snippet_codigo && (
+				<section class="bloque">
+					<h2>{t("Un fragmento que lo demuestra", "A snippet that shows it")}</h2>
+					{d.snippet_descripcion && <p>{d.snippet_descripcion}</p>}
+					<Code code={d.snippet_codigo.trimEnd()} lang={(d.snippet_lenguaje ?? "text") as any} theme="github-dark" />
+				</section>
+			)
+		}
+
+		<div class="acciones">
+			{
+				d.repo_url && (
+					<a class="boton boton-principal" href={d.repo_url} target="_blank" rel="noopener">
+						<Icono nombre="github" /> {t("Ver el repositorio", "View the repository")}
+					</a>
+				)
+			}
+			{
+				d.video_url && (
+					<a class="boton boton-secundario" href={d.video_url} target="_blank" rel="noopener">
+						{t("Ver el video demo", "Watch the demo video")}
+					</a>
+				)
+			}
+			<a class="boton boton-secundario" href={`mailto:${perfil.correo}`}><Icono nombre="correo" /> {t("Hablemos de este proyecto", "Let's talk about this project")}</a>
+		</div>
+	</main>
+</Layout>
